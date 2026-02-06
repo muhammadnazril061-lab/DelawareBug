@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delaware System</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+  margin:0;min-height:100vh;
+  background:linear-gradient(135deg,#1a002e,#3a0066,#5b1fa6);
+  color:#fff;
+  display:flex;justify-content:center;align-items:center;
+}
+.hidden{display:none}
+
+.container{
+  width:100%;max-width:560px;padding:20px;
+}
+
+.card{
+  background:rgba(20,0,40,.92);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 0 30px rgba(160,90,255,.45);
+}
+
+h2{text-align:center;color:#e6caff}
+
+input,select,button{
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border:none;
+  border-radius:12px;
+  font-size:15px;
+}
+
+/* INPUT */
+input{
+  background:#140022;
+  color:#fff;
+}
+
+/* SELECT UNGU TOTAL */
+select{
+  background:#140022;
+  color:#fff;
+  border:1px solid #7a2bff;
+}
+select option{
+  background:#2a0a4a;
+  color:#fff;
+}
+select option:checked{
+  background:#7a2bff;
+  color:#fff;
+}
+
+/* BUTTON */
+button{
+  background:linear-gradient(135deg,#7a2bff,#b56bff);
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.secondary{background:#2a0a4a}
+
+.link{
+  text-align:center;
+  margin-top:14px;
+  color:#cfa6ff;
+  cursor:pointer;
+}
+
+.footer{
+  text-align:center;
+  margin-top:18px;
+  font-size:12px;
+  color:#b98cff;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  justify-content:center;align-items:center;
+  z-index:999;
+}
+.modal-box{
+  background:linear-gradient(135deg,#3b0066,#6b2bbf);
+  padding:20px;
+  border-radius:16px;
+  width:90%;max-width:360px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginPage" class="card">
+  <h2>Login</h2>
+  <input id="loginUser" placeholder="Username">
+  <input id="loginPass" type="password" placeholder="Password">
+  <button id="btnLogin" type="button">Masuk</button>
+  <div class="link" id="toRegister">Belum punya akun? Daftar</div>
+  <div class="footer">Create By Delaware</div>
+</div>
+
+<!-- REGISTER -->
+<div id="registerPage" class="card hidden">
+  <h2>Daftar Akun</h2>
+  <input id="regUser" placeholder="Username">
+  <input id="regPass" type="password" placeholder="Password">
+  <button id="btnRegister" type="button">Daftar</button>
+  <div class="link" id="toLogin">Sudah punya akun? Login</div>
+  <div class="footer">Create By Delaware</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboardPage" class="card hidden">
+  <h2>Dashboard</h2>
+  <p id="welcomeUser" style="text-align:center;color:#cfa6ff;margin-top:6px">
+    Welcome, User
+  </p>
+
+  <input id="targetNumber" placeholder="+62xxxx">
+
+  <select id="bugOption">
+    <option value="">Pilih Opsi</option>
+    <option>Fc No Click</option>
+    <option>Fc 1 Msg</option>
+    <option>Forclose Invis</option>
+    <option>C1 Available (Error)</option>
+    <option>Delay Hard</option>
+    <option>Hard Crash</option>
+    <option>Blank Andro</option>
+    <option>Invi Hard</option>
+  </select>
+
+  <button id="btnSend" type="button">Kirim</button>
+  <button id="btnLogout" class="secondary" type="button" style="margin-top:16px">
+    Logout
+  </button>
+
+  <div class="footer">Create By Delaware</div>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <h3 id="mTitle">Info</h3>
+    <p id="mText">Pesan</p>
+    <button id="btnClose" type="button">OKE</button>
+  </div>
+</div>
+
+<script>
+const loginPage=document.getElementById("loginPage")
+const registerPage=document.getElementById("registerPage")
+const dashboardPage=document.getElementById("dashboardPage")
+const modal=document.getElementById("modal")
+const mTitle=document.getElementById("mTitle")
+const mText=document.getElementById("mText")
+const welcomeUser=document.getElementById("welcomeUser")
+
+function showModal(t,p){
+  mTitle.textContent=t
+  mText.textContent=p
+  modal.style.display="flex"
+}
+document.getElementById("btnClose").onclick=()=>modal.style.display="none"
+
+document.getElementById("toRegister").onclick=()=>{
+  loginPage.classList.add("hidden")
+  registerPage.classList.remove("hidden")
+}
+document.getElementById("toLogin").onclick=()=>{
+  registerPage.classList.add("hidden")
+  loginPage.classList.remove("hidden")
+}
+
+document.getElementById("btnRegister").onclick=()=>{
+  const u=regUser.value.trim()
+  const p=regPass.value.trim()
+  if(!u||!p){
+    showModal("Gagal","Username dan password wajib diisi")
+    return
+  }
+  localStorage.setItem("user_"+u,p)
+  showModal("Berhasil","Akun berhasil dibuat, silakan login")
+  registerPage.classList.add("hidden")
+  loginPage.classList.remove("hidden")
+}
+
+document.getElementById("btnLogin").onclick=()=>{
+  const u=loginUser.value.trim()
+  const p=loginPass.value.trim()
+  if(localStorage.getItem("user_"+u)!==p){
+    showModal("Login Gagal","Username atau password salah")
+    return
+  }
+  localStorage.setItem("login",u)
+  welcomeUser.textContent="Welcome, "+u
+  loginPage.classList.add("hidden")
+  dashboardPage.classList.remove("hidden")
+}
+
+document.getElementById("btnSend").onclick=()=>{
+  if(!targetNumber.value.trim()){
+    showModal("Gagal","Masukan Nomor Terlebih Dahulu")
+    return
+  }
+  if(!bugOption.value){
+    showModal("Gagal","Silakan pilih opsi bug")
+    return
+  }
+  showModal("Berhasil","Bug Berhasil Dikirim Tunggu Dalam Waktu 1-5 Menit")
+}
+
+document.getElementById("btnLogout").onclick=()=>{
+  localStorage.removeItem("login")
+  dashboardPage.classList.add("hidden")
+  loginPage.classList.remove("hidden")
+}
+
+if(localStorage.getItem("login")){
+  const u=localStorage.getItem("login")
+  welcomeUser.textContent="Welcome, "+u
+  loginPage.classList.add("hidden")
+  dashboardPage.classList.remove("hidden")
+}
+</script>
+
+</body>
+</html>
